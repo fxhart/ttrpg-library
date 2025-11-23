@@ -1,0 +1,16 @@
+{
+    auto_https off
+}
+
+:80 {
+    root * /usr/share/caddy
+    file_server
+
+    reverse_proxy /api/*     localhost:3030
+    reverse_proxy /pdf/*     localhost:3030
+    reverse_proxy /thumbnails/* localhost:3030
+
+    try_files {path} /index.html
+
+    respond /health 200 { body "OK" }
+}
